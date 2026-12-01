@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Multi-Template Legal & CSC Document Suite (Cloud & Mobile Ready)</title>
+  <title>Multi-Template Legal & CSC Document Suite (Cloud Drafts & Templates)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,7 +22,6 @@
       overflow: hidden;
     }
 
-    /* Top Primary Bar */
     .topbar {
       background: #0f172a;
       color: #ffffff;
@@ -117,7 +116,6 @@
     .btn-print { background: #16a34a; color: #fff; font-size: 12px; padding: 5px 12px; }
     .btn-print:hover { background: #15803d; }
 
-    /* Word-Style Formatting Ribbon */
     .word-ribbon {
       background: #f8fafc;
       border-bottom: 1px solid #cbd5e1;
@@ -184,7 +182,6 @@
       font-family: inherit;
     }
 
-    /* Main Workspace Layout */
     .workspace {
       display: flex;
       flex: 1;
@@ -192,7 +189,6 @@
       position: relative;
     }
 
-    /* Left Panel Container */
     .left-sidebar {
       width: 37%;
       min-width: 330px;
@@ -212,7 +208,6 @@
       margin-bottom: 11px;
     }
 
-    /* Custom Shortcuts Card Styling */
     .shortcut-card {
       background: #fffbeb;
       border: 1.5px solid #f59e0b;
@@ -384,7 +379,6 @@
       cursor: pointer;
     }
 
-    /* Right A4 Preview Panel */
     .preview-panel {
       flex: 1;
       overflow-y: auto;
@@ -429,7 +423,6 @@
       cursor: pointer;
     }
 
-    /* Exact A4 Page Dimensions */
     .a4-page {
       width: 210mm;
       height: 297mm;
@@ -704,7 +697,6 @@
     body.single-page-mode .witness-box p { margin: 0 0 4px 0; }
     body.single-page-mode .party-sig-box { gap: 26px; }
 
-    /* Mobile Bottom Tab Switcher */
     .mobile-tab-bar {
       display: none;
       background: #0f172a;
@@ -732,7 +724,6 @@
       color: #ffffff;
     }
 
-    /* Mobile & Tablet Responsive Media Queries */
     @media screen and (max-width: 860px) {
       .topbar {
         padding: 6px 8px;
@@ -822,9 +813,9 @@
         <option value="loan">6. धन लेन-देन / कर्ज करारनामा (Loan)</option>
         <option value="blank">7. खाली A4 दस्तावेज़ (Blank Page)</option>
       </select>
-      <button class="btn btn-custom-tpl" onclick="saveAsCustomTemplate()" title="वर्तमान पेज डिजाइन और इसके शॉर्टकट्स को नया टेम्पलेट बनाकर लिस्ट व Google Cloud में जोड़ें">⭐ Save Template</button>
+      <button class="btn btn-custom-tpl" onclick="saveAsCustomTemplate()" title="वर्तमान पेज डिजाइन और इसके शॉर्टकट्स को नया टेम्पलेट बनाकर Google Cloud में जोड़ें">⭐ Save Template</button>
       <button class="btn btn-del-tpl" id="deleteTplBtn" onclick="deleteSelectedCustomTemplate()" title="इस कस्टम टेम्पलेट को हटाएं">🗑️ Delete</button>
-      <button class="btn btn-cloud" onclick="syncFromGoogleCloud(true)" title="Google Sheet से सभी सेव किए गए टेम्पलेट्स अभी लोड करें">🔄 Sync Cloud</button>
+      <button class="btn btn-cloud" onclick="syncFromGoogleCloud(true)" title="Google Sheet से सभी टेम्पलेट्स और ड्राफ्ट्स अभी सिंक करें">🔄 Sync Cloud</button>
       <button class="btn btn-cloud" id="cloudUrlBtn" onclick="configureCloudUrl()" title="Google Apps Script Web App URL बदलें या देखें">☁️ Cloud URL</button>
     </div>
 
@@ -842,8 +833,8 @@
         <input type="checkbox" id="singlePageToggle" onchange="toggleSinglePage(this.checked)">
         1 पेज
       </label>
-      <button class="btn btn-draft-save" onclick="saveDraftToBrowser()" title="इस टेम्पलेट का ड्राफ्ट सुरक्षित करें">💾 Save Draft</button>
-      <button class="btn btn-draft-load" onclick="loadDraftFromBrowser()" title="इसी टेम्पलेट का सेव किया गया ड्राफ्ट वापस लोड करें">📂 Load Draft</button>
+      <button class="btn btn-draft-save" onclick="saveDraftToCloudAndBrowser()" title="इस टेम्पलेट का ड्राफ्ट Google Cloud व ब्राउज़र में सेव करें">☁️💾 Save Draft</button>
+      <button class="btn btn-draft-load" onclick="loadDraftFromCloudOrBrowser()" title="इसी टेम्पलेट का ड्राफ्ट किसी भी डिवाइस से वापस लोड करें">☁️📂 Load Draft</button>
       <button class="btn btn-backup" onclick="exportAllBackupFile()" title="सभी टेम्पलेट्स और ड्राफ्ट्स की .json फ़ाइल डाउनलोड करें">📥 Backup</button>
       <button class="btn btn-backup" onclick="document.getElementById('restoreFileInput').click()" title=".json बैकअप फ़ाइल वापस लोड करें">📤 Restore</button>
       <button class="btn btn-new-page" onclick="addNewA4PageManual()">➕ नया पेज</button>
@@ -927,7 +918,6 @@
 
   <!-- Main Workspace -->
   <div class="workspace">
-    <!-- Left Sidebar -->
     <div class="left-sidebar">
       <div class="shortcut-card">
         <h2 class="section-title">
@@ -943,11 +933,9 @@
       <div id="dynamicFormPanel"></div>
     </div>
 
-    <!-- Right A4 Preview Container -->
     <div class="preview-panel" id="previewContainer"></div>
   </div>
 
-  <!-- Mobile Bottom Tab Bar -->
   <div class="mobile-tab-bar">
     <button type="button" class="m-tab-btn active" id="mTabForm" onclick="setMobileView('form')">📝 फॉर्म व शॉर्टकट भरें</button>
     <button type="button" class="m-tab-btn" id="mTabPreview" onclick="setMobileView('preview')">📄 A4 पेज देखें / प्रिंट करें</button>
@@ -968,11 +956,11 @@
     let shortcutsByTemplate = {};
     let draftsByTemplate = {};
 
-    const DRAFTS_MAP_KEY = 'csc_legal_suite_drafts_map_v9';
-    const AUTOSAVE_SESSION_KEY = 'csc_legal_suite_autosave_v9';
-    const CUSTOM_TPL_KEY = 'csc_legal_suite_custom_templates_v9';
-    const SHORTCUTS_MAP_KEY = 'csc_legal_suite_shortcuts_map_v9';
-    const CLOUD_URL_KEY = 'csc_legal_suite_cloud_webapp_url_v3';
+    const DRAFTS_MAP_KEY = 'csc_legal_suite_drafts_map_v10';
+    const AUTOSAVE_SESSION_KEY = 'csc_legal_suite_autosave_v10';
+    const CUSTOM_TPL_KEY = 'csc_legal_suite_custom_templates_v10';
+    const SHORTCUTS_MAP_KEY = 'csc_legal_suite_shortcuts_map_v10';
+    const CLOUD_URL_KEY = 'csc_legal_suite_cloud_webapp_url_v4';
 
     let undoStack = [];
     let redoStack = [];
@@ -989,7 +977,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._hideT);
-      el._hideT = setTimeout(() => el.classList.remove('show'), 2600);
+      el._hideT = setTimeout(() => el.classList.remove('show'), 2700);
     }
 
     // ==========================================
@@ -1071,7 +1059,7 @@
     }
 
     // ==========================================
-    // GOOGLE SHEETS CLOUD SYNC MODULE
+    // GOOGLE SHEETS CLOUD SYNC (TEMPLATES + DRAFTS)
     // ==========================================
     function getCloudUrl() {
       const saved = (safeGetStorage(CLOUD_URL_KEY) || '').trim();
@@ -1104,7 +1092,7 @@
       syncFromGoogleCloud(true);
     }
 
-    async function pushTemplateToGoogleCloud(action, payloadObj) {
+    async function pushToGoogleCloud(action, payloadObj) {
       const url = getCloudUrl();
       if (!url) return false;
       try {
@@ -1125,13 +1113,17 @@
       const url = getCloudUrl();
       if (!url) return;
 
-      if (showNotify) showToast('🔄 Google Cloud से टेम्पलेट्स लोड हो रहे हैं...');
+      if (showNotify) showToast('🔄 Google Cloud से टेम्पलेट्स व ड्राफ्ट्स सिंक हो रहे हैं...');
       try {
         const res = await fetch(url);
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const cloudTemplates = await res.json();
-        if (!Array.isArray(cloudTemplates)) throw new Error('अमान्य डेटा प्रारूप');
+        const rawData = await res.json();
 
+        // Support both new { templates, draftsMap } format and legacy array format
+        const cloudTemplates = Array.isArray(rawData) ? rawData : (rawData.templates || []);
+        const cloudDrafts = (!Array.isArray(rawData) && rawData.draftsMap) ? rawData.draftsMap : {};
+
+        // 1. Merge Custom Templates
         const localList = JSON.parse(safeGetStorage(CUSTOM_TPL_KEY) || '[]');
         const mergedMap = new Map();
         localList.forEach(item => mergedMap.set(item.id, item));
@@ -1146,6 +1138,14 @@
 
         const mergedArray = Array.from(mergedMap.values());
         safeSetStorage(CUSTOM_TPL_KEY, JSON.stringify(mergedArray));
+
+        // 2. Merge Cloud Drafts
+        Object.entries(cloudDrafts).forEach(([tplKey, dState]) => {
+          if (dState) {
+            draftsByTemplate[tplKey] = dState;
+          }
+        });
+        persistDraftsMap();
         persistShortcutsMap();
         loadCustomTemplatesIntoDropdown();
 
@@ -1154,7 +1154,8 @@
         }
 
         if (showNotify) {
-          showToast(`☁️ Google Cloud से ${cloudTemplates.length} टेम्पलेट्स लोड हो गए!`);
+          const dCount = Object.keys(cloudDrafts).length;
+          showToast(`☁️ Cloud सिंक सफल: ${cloudTemplates.length} टेम्पलेट्स व ${dCount} ड्राफ्ट्स लोड!`);
         }
       } catch (err) {
         if (showNotify) {
@@ -1378,7 +1379,6 @@
         scheduleReflow(120);
         scheduleUndoSnapshot();
       } else if (!currentTemplateKey.startsWith('custom_')) {
-        // Fallback for older built-in rendering if needed
         renderActiveTemplate();
       } else {
         scheduleUndoSnapshot();
@@ -1637,7 +1637,7 @@
     }
 
     function renderActiveTemplate() {
-      // Safety Guard: NEVER overwrite a user's saved custom template body when typing in sidebar inputs!
+      // Safety Guard: Never overwrite a saved custom template body when typing in sidebar inputs!
       if (currentTemplateKey.startsWith('custom_')) {
         updateDateTokensInPages();
         updateTopMetaOnAllPages();
@@ -1851,7 +1851,7 @@
         if (delBtn) delBtn.style.display = 'inline-block';
         saveAutoSessionState();
 
-        const synced = await pushTemplateToGoogleCloud('save', newItem);
+        const synced = await pushToGoogleCloud('save', newItem);
         if (synced) {
           showToast(`☁️⭐ "${name.trim()}" टेम्पलेट Google Cloud व डिवाइस में सेव हो गया!`);
         } else {
@@ -1878,7 +1878,7 @@
         switchTemplate('land_sale');
         saveAutoSessionState();
 
-        await pushTemplateToGoogleCloud('delete', { id });
+        await pushToGoogleCloud('delete', { id });
         showToast('🗑️ कस्टम टेम्पलेट हटा दिया गया');
       } catch (e) {}
     }
@@ -1907,7 +1907,7 @@
     function exportAllBackupFile() {
       try {
         const backupPayload = {
-          version: 9,
+          version: 10,
           exportedAt: new Date().toISOString(),
           templates: JSON.parse(safeGetStorage(CUSTOM_TPL_KEY) || '[]'),
           shortcutsByTemplate,
@@ -1967,7 +1967,7 @@
     }
 
     // ==========================================
-    // PER-TEMPLATE DRAFT SAVE / LOAD & UNDO / REDO
+    // CLOUD + LOCAL PER-TEMPLATE DRAFT SAVE / LOAD & UNDO / REDO
     // ==========================================
     function persistDraftsMap() {
       try {
@@ -2104,7 +2104,8 @@
       showToast('↪ Redo किया गया');
     }
 
-    function saveDraftToBrowser() {
+    // Save Draft to Local Browser + Google Sheet Cloud ("Drafts" tab)
+    async function saveDraftToCloudAndBrowser() {
       try {
         const currentState = captureCurrentState();
         draftsByTemplate[currentTemplateKey] = currentState;
@@ -2114,13 +2115,31 @@
 
         const sel = document.getElementById('templateSelector');
         const tplTitle = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : 'इस टेम्पलेट';
-        showToast(`💾 "${tplTitle}" का ड्राफ्ट सेव हो गया!`);
+        showToast(`☁️💾 "${tplTitle}" का ड्राफ्ट Google Cloud पर सेव हो रहा है...`);
+
+        const pushed = await pushToGoogleCloud('save_draft', {
+          templateKey: currentTemplateKey,
+          state: currentState
+        });
+
+        if (pushed) {
+          showToast(`☁️💾 "${tplTitle}" का ड्राफ्ट Google Cloud व डिवाइस पर सेव हो गया!`);
+        } else {
+          showToast(`💾 "${tplTitle}" का ड्राफ्ट डिवाइस पर सेव हो गया!`);
+        }
       } catch (err) {
         alert('ड्राफ्ट सेव करने में त्रुटि हुई: ' + err.message);
       }
     }
 
-    function loadDraftFromBrowser() {
+    // Load Draft from Google Cloud first (if online), then fallback to Local Browser
+    async function loadDraftFromCloudOrBrowser() {
+      const sel = document.getElementById('templateSelector');
+      const tplTitle = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : 'इस टेम्पलेट';
+
+      showToast(`☁️ "${tplTitle}" का ड्राफ्ट Cloud से जाँचा जा रहा है...`);
+      await syncFromGoogleCloud(false);
+
       try {
         const savedMapRaw = safeGetStorage(DRAFTS_MAP_KEY);
         if (savedMapRaw) {
@@ -2128,14 +2147,12 @@
         }
         const tplDraft = draftsByTemplate[currentTemplateKey];
         if (!tplDraft) {
-          const sel = document.getElementById('templateSelector');
-          const tplTitle = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : 'इस टेम्पलेट';
           alert(`"${tplTitle}" के लिए अभी तक कोई ड्राफ्ट सेव नहीं किया गया है। पहले इस टेम्पलेट में "Save Draft" दबाएं।`);
           return;
         }
         applyStateSnapshot(tplDraft);
         pushUndoSnapshot();
-        showToast('📂 इसी टेम्पलेट का सेव किया गया ड्राफ्ट लोड हो गया!');
+        showToast(`☁️📂 "${tplTitle}" का सेव किया गया ड्राफ्ट लोड हो गया!`);
       } catch (err) {
         alert('ड्राफ्ट लोड करने में त्रुटि हुई: ' + err.message);
       }
@@ -2203,7 +2220,7 @@
     }
 
     // ==========================================
-    // MOVABLE TEXT BOX, SHAPES & ALL-ANGLE ARROWS (TOUCH + MOUSE SUPPORT)
+    // MOVABLE TEXT BOX, SHAPES & ALL-ANGLE ARROWS
     // ==========================================
     function insertArrowAngle(angleVal) {
       if (!angleVal) return;
@@ -2831,9 +2848,10 @@
     toggleDirectEdit(true);
     scalePagesForMobile();
 
-    // Automatically pull all templates from your Google Sheet Web App on startup
+    // Automatically pull both Templates and Cloud Drafts from Google Sheet on startup
     syncFromGoogleCloud(false);
   </script>
 </body>
 </html>
 
+    
