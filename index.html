@@ -2,8 +2,8 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Multi-Template Legal & CSC Document Suite (Per-Template Drafts & Shortcuts)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Multi-Template Legal & CSC Document Suite (Cloud & Mobile Ready)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,6 +18,7 @@
       display: flex;
       flex-direction: column;
       height: 100vh;
+      height: 100dvh;
       overflow: hidden;
     }
 
@@ -25,24 +26,24 @@
     .topbar {
       background: #0f172a;
       color: #ffffff;
-      padding: 8px 14px;
+      padding: 7px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       z-index: 20;
     }
 
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .topbar h1 {
-      font-size: 15px;
+      font-size: 14.5px;
       margin: 0;
       font-weight: 700;
       color: #38bdf8;
@@ -53,52 +54,56 @@
       color: #ffffff;
       border: 1.5px solid #38bdf8;
       border-radius: 6px;
-      padding: 5px 10px;
+      padding: 5px 8px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       outline: none;
+      max-width: 240px;
     }
 
     .toolbar-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
-      font-size: 12px;
+      font-size: 11.5px;
     }
 
     .control-chip {
       background: #1e293b;
-      padding: 4px 8px;
+      padding: 4px 7px;
       border-radius: 6px;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       border: 1px solid #334155;
     }
 
     .control-chip input[type="range"] {
-      width: 65px;
+      width: 60px;
       cursor: pointer;
     }
 
     .btn {
-      padding: 5px 9px;
+      padding: 5px 8px;
       border: none;
       border-radius: 5px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s;
+      white-space: nowrap;
     }
 
     .btn-custom-tpl { background: #ec4899; color: #fff; }
     .btn-custom-tpl:hover { background: #db2777; }
     .btn-del-tpl { background: #991b1b; color: #fff; display: none; }
     .btn-del-tpl:hover { background: #7f1d1d; }
+    .btn-cloud { background: #059669; color: #fff; }
+    .btn-cloud:hover { background: #047857; }
     .btn-backup { background: #6366f1; color: #fff; }
     .btn-backup:hover { background: #4f46e5; }
     .btn-draft-save { background: #0ea5e9; color: #fff; }
@@ -109,28 +114,31 @@
     .btn-edit.active { background: #ef4444; color: #ffffff; box-shadow: 0 0 0 2px #fca5a5; }
     .btn-new-page { background: #8b5cf6; color: #fff; }
     .btn-new-page:hover { background: #7c3aed; }
-    .btn-print { background: #16a34a; color: #fff; font-size: 12.5px; padding: 6px 13px; }
+    .btn-print { background: #16a34a; color: #fff; font-size: 12px; padding: 5px 12px; }
     .btn-print:hover { background: #15803d; }
 
     /* Word-Style Formatting Ribbon */
     .word-ribbon {
       background: #f8fafc;
       border-bottom: 1px solid #cbd5e1;
-      padding: 5px 14px;
+      padding: 5px 12px;
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
+      overflow-x: auto;
+      white-space: nowrap;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
       z-index: 15;
+      -webkit-overflow-scrolling: touch;
     }
 
     .ribbon-group {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 4px;
       padding-right: 8px;
       border-right: 1px solid #cbd5e1;
+      flex-shrink: 0;
     }
     .ribbon-group:last-child { border-right: none; }
 
@@ -146,7 +154,7 @@
       border: 1px solid #cbd5e1;
       color: #1e293b;
       border-radius: 4px;
-      padding: 3px 7px;
+      padding: 4px 7px;
       font-size: 12px;
       font-family: inherit;
       cursor: pointer;
@@ -167,7 +175,7 @@
     .r-btn-shortcut:hover { background: #fde68a; }
 
     .r-select {
-      padding: 3px 6px;
+      padding: 4px 6px;
       border: 1px solid #cbd5e1;
       border-radius: 4px;
       font-size: 12px;
@@ -181,6 +189,7 @@
       display: flex;
       flex: 1;
       overflow: hidden;
+      position: relative;
     }
 
     /* Left Panel Container */
@@ -192,6 +201,7 @@
       border-right: 1px solid #cbd5e1;
       overflow-y: auto;
       padding: 13px;
+      -webkit-overflow-scrolling: touch;
     }
 
     .section-card {
@@ -225,7 +235,7 @@
 
     .shortcut-item-row {
       display: grid;
-      grid-template-columns: 115px 1fr 26px;
+      grid-template-columns: 110px 1fr 28px;
       gap: 5px;
       align-items: center;
       margin-bottom: 6px;
@@ -245,11 +255,11 @@
     }
 
     .shortcut-val-input {
-      padding: 5px 7px;
+      padding: 6px 7px;
       border: 1px solid #f59e0b;
       border-radius: 4px;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       background: #ffffff;
       width: 100%;
     }
@@ -312,11 +322,11 @@
     }
 
     .field input, .field textarea {
-      padding: 5px 7px;
+      padding: 6px 8px;
       border: 1px solid #cbd5e1;
       border-radius: 5px;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       background: #fff;
       width: 100%;
     }
@@ -335,18 +345,18 @@
 
     .plot-row-header, .plot-row-item {
       display: grid;
-      grid-template-columns: 1fr 1fr 1.2fr 1.2fr 26px;
+      grid-template-columns: 1fr 1fr 1.2fr 1.2fr 28px;
       gap: 4px;
       align-items: center;
       margin-bottom: 5px;
     }
     .plot-row-header { font-size: 11px; font-weight: 700; color: #475569; }
     .plot-row-item input {
-      padding: 4px 6px;
+      padding: 5px 6px;
       border: 1px solid #cbd5e1;
       border-radius: 4px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 12.5px;
       width: 100%;
     }
 
@@ -355,7 +365,7 @@
       color: #fff;
       border: none;
       border-radius: 4px;
-      padding: 4px 10px;
+      padding: 5px 10px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -368,8 +378,8 @@
       color: #dc2626;
       border: 1px solid #fca5a5;
       border-radius: 4px;
-      height: 26px;
-      width: 26px;
+      height: 28px;
+      width: 28px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -378,12 +388,14 @@
     .preview-panel {
       flex: 1;
       overflow-y: auto;
+      overflow-x: auto;
       padding: 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 24px;
       background: #cbd5e1;
+      -webkit-overflow-scrolling: touch;
     }
 
     .page-wrapper {
@@ -391,6 +403,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      transform-origin: top center;
     }
 
     .page-badge {
@@ -548,6 +561,7 @@
       user-select: none;
       box-sizing: border-box;
       transform-origin: center center;
+      touch-action: none;
     }
     .doc-shape.selected { outline: 2px dashed #2563eb; outline-offset: 2px; }
 
@@ -621,7 +635,7 @@
 
     .shape-controls {
       position: absolute;
-      top: -28px;
+      top: -30px;
       left: 50%;
       transform: translateX(-50%);
       display: none;
@@ -629,9 +643,9 @@
       gap: 4px;
       background: #1e293b;
       color: #fff;
-      padding: 2px 6px;
+      padding: 3px 7px;
       border-radius: 4px;
-      font-size: 10px;
+      font-size: 11px;
       white-space: nowrap;
       z-index: 25;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
@@ -639,21 +653,21 @@
     .doc-shape.selected .shape-controls,
     .doc-shape:hover .shape-controls { display: flex; }
 
-    .shape-drag-grip { cursor: move; padding: 0 3px; font-weight: 700; }
-    .shape-rotate-grip { cursor: grab; background: #10b981; color: #fff; padding: 0 5px; border-radius: 3px; font-weight: 700; }
-    .shape-outline-btn { background: #3b82f6; color: #fff; border: none; border-radius: 3px; padding: 1px 5px; font-size: 10px; cursor: pointer; font-weight: 600; }
+    .shape-drag-grip { cursor: move; padding: 0 4px; font-weight: 700; }
+    .shape-rotate-grip { cursor: grab; background: #10b981; color: #fff; padding: 1px 6px; border-radius: 3px; font-weight: 700; }
+    .shape-outline-btn { background: #3b82f6; color: #fff; border: none; border-radius: 3px; padding: 2px 6px; font-size: 10.5px; cursor: pointer; font-weight: 600; }
     .shape-outline-btn.off { background: #64748b; }
-    .shape-del-btn { background: #ef4444; color: #fff; border: none; border-radius: 2px; padding: 0 5px; font-size: 10px; cursor: pointer; font-weight: 700; }
+    .shape-del-btn { background: #ef4444; color: #fff; border: none; border-radius: 2px; padding: 1px 6px; font-size: 11px; cursor: pointer; font-weight: 700; }
 
     .shape-resize-handle {
       position: absolute;
-      right: -5px;
-      bottom: -5px;
-      width: 10px;
-      height: 10px;
+      right: -6px;
+      bottom: -6px;
+      width: 14px;
+      height: 14px;
       background: #2563eb;
-      border: 1px solid #fff;
-      border-radius: 2px;
+      border: 1.5px solid #fff;
+      border-radius: 3px;
       cursor: nwse-resize;
       display: none;
       z-index: 25;
@@ -690,40 +704,106 @@
     body.single-page-mode .witness-box p { margin: 0 0 4px 0; }
     body.single-page-mode .party-sig-box { gap: 26px; }
 
+    /* Mobile Bottom Tab Switcher */
+    .mobile-tab-bar {
+      display: none;
+      background: #0f172a;
+      border-top: 1px solid #334155;
+      padding: 6px;
+      gap: 8px;
+      z-index: 30;
+    }
+
+    .m-tab-btn {
+      flex: 1;
+      padding: 9px;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+
+    .m-tab-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    /* Mobile & Tablet Responsive Media Queries */
+    @media screen and (max-width: 860px) {
+      .topbar {
+        padding: 6px 8px;
+        max-height: 92px;
+        overflow-y: auto;
+      }
+      .topbar h1 { font-size: 13.5px; }
+      .template-select-box { max-width: 195px; font-size: 12px; padding: 4px 6px; }
+      .mobile-tab-bar {
+        display: flex;
+      }
+      .left-sidebar {
+        width: 100%;
+        max-width: 100%;
+        min-width: 100%;
+        border-right: none;
+        padding: 10px;
+      }
+      .preview-panel {
+        width: 100%;
+        padding: 12px 6px;
+        gap: 14px;
+      }
+      body.mobile-view-form .preview-panel { display: none; }
+      body.mobile-view-form .left-sidebar { display: block; }
+      body.mobile-view-preview .left-sidebar { display: none; }
+      body.mobile-view-preview .preview-panel { display: flex; }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .full-width { grid-column: span 1; }
+    }
+
     .toast-msg {
       position: fixed;
-      bottom: 20px;
+      bottom: 58px;
       left: 50%;
       transform: translateX(-50%);
       background: #0f172a;
       color: #fff;
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
       z-index: 9999;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
+      max-width: 90vw;
+      text-align: center;
     }
     .toast-msg.show { opacity: 1; }
 
     @page { size: A4 portrait; margin: 0; }
     @media print {
-      body { background: #fff; height: auto; overflow: visible; display: block; }
-      .topbar, .word-ribbon, .left-sidebar, .page-badge, .manual-page-break, .resize-guide-line, .shape-controls, .shape-resize-handle, .toast-msg { display: none !important; }
+      body { background: #fff !important; height: auto !important; overflow: visible !important; display: block !important; }
+      .topbar, .word-ribbon, .left-sidebar, .mobile-tab-bar, .page-badge, .manual-page-break, .resize-guide-line, .shape-controls, .shape-resize-handle, .toast-msg { display: none !important; }
       .smart-var-token { background: transparent !important; border: none !important; padding: 0 !important; }
       .doc-shape, .doc-shape.selected { outline: none !important; box-shadow: none !important; }
       body.direct-edit-on .doc-shape.no-outline, .doc-shape.no-outline { border: 0 !important; outline: none !important; background: transparent !important; }
-      .workspace, .preview-panel, .page-wrapper { display: block; padding: 0; margin: 0; background: #fff; overflow: visible; }
-      .a4-page, body.direct-edit-on .a4-page { box-shadow: none !important; border: none !important; margin: 0; width: 210mm; height: 297mm; page-break-after: always; }
+      .workspace, .preview-panel { display: block !important; padding: 0 !important; margin: 0 !important; background: #fff !important; overflow: visible !important; width: 100% !important; }
+      .page-wrapper { display: block !important; padding: 0 !important; margin: 0 !important; transform: none !important; height: auto !important; width: auto !important; }
+      .a4-page, body.direct-edit-on .a4-page { box-shadow: none !important; border: none !important; margin: 0 !important; width: 210mm !important; height: 297mm !important; page-break-after: always; }
       .page-wrapper:last-child .a4-page { page-break-after: auto; }
       .a4-page table td, .a4-page table th { background-color: transparent !important; }
     }
   </style>
 </head>
-<body>
+<body class="mobile-view-form">
 
   <div id="resizeGuide" class="resize-guide-line"></div>
   <div id="toastMsg" class="toast-msg"></div>
@@ -734,21 +814,23 @@
     <div class="topbar-left">
       <h1>⚖️ Legal Deed Suite</h1>
       <select id="templateSelector" class="template-select-box" onchange="switchTemplate(this.value)" title="दस्तावेज़ का प्रकार चुनें">
-        <option value="land_sale">1. भूमि बिक्री एकरारनामा (Land Sale Agreement)</option>
-        <option value="rent">2. मकान / दुकान किरायानामा (Rent Agreement)</option>
-        <option value="vehicle">3. वाहन बिक्री एकरारनामा (Vehicle Sale Deed)</option>
-        <option value="affidavit">4. सामान्य शपथ पत्र (General Affidavit)</option>
-        <option value="partition">5. पारिवारिक बंटवारानामा (Partition Deed)</option>
-        <option value="loan">6. धन लेन-देन / कर्ज करारनामा (Loan Deed)</option>
-        <option value="blank">7. खाली A4 दस्तावेज़ (Blank Custom Page)</option>
+        <option value="land_sale">1. भूमि बिक्री एकरारनामा (Land Sale)</option>
+        <option value="rent">2. मकान / दुकान किरायानामा (Rent)</option>
+        <option value="vehicle">3. वाहन बिक्री एकरारनामा (Vehicle)</option>
+        <option value="affidavit">4. सामान्य शपथ पत्र (Affidavit)</option>
+        <option value="partition">5. पारिवारिक बंटवारानामा (Partition)</option>
+        <option value="loan">6. धन लेन-देन / कर्ज करारनामा (Loan)</option>
+        <option value="blank">7. खाली A4 दस्तावेज़ (Blank Page)</option>
       </select>
-      <button class="btn btn-custom-tpl" onclick="saveAsCustomTemplate()" title="वर्तमान पेज डिजाइन और इसके शॉर्टकट्स को नया टेम्पलेट बनाकर लिस्ट में जोड़ें">⭐ Save Template</button>
+      <button class="btn btn-custom-tpl" onclick="saveAsCustomTemplate()" title="वर्तमान पेज डिजाइन और इसके शॉर्टकट्स को नया टेम्पलेट बनाकर लिस्ट व Google Cloud में जोड़ें">⭐ Save Template</button>
       <button class="btn btn-del-tpl" id="deleteTplBtn" onclick="deleteSelectedCustomTemplate()" title="इस कस्टम टेम्पलेट को हटाएं">🗑️ Delete</button>
+      <button class="btn btn-cloud" onclick="syncFromGoogleCloud(true)" title="Google Sheet से सभी सेव किए गए टेम्पलेट्स अभी लोड करें">🔄 Sync Cloud</button>
+      <button class="btn btn-cloud" id="cloudUrlBtn" onclick="configureCloudUrl()" title="Google Apps Script Web App URL बदलें या देखें">☁️ Cloud URL</button>
     </div>
 
     <div class="toolbar-controls">
       <div class="control-chip">
-        <label for="topMarginRange">स्टाम्प जगह:</label>
+        <label for="topMarginRange">स्टाम्प:</label>
         <input type="range" id="topMarginRange" min="15" max="125" value="20" oninput="updateTopMargin(this.value)">
         <span id="marginVal">20mm</span>
       </div>
@@ -758,12 +840,12 @@
       </label>
       <label class="control-chip" style="cursor:pointer;">
         <input type="checkbox" id="singlePageToggle" onchange="toggleSinglePage(this.checked)">
-        1 पेज फिट
+        1 पेज
       </label>
       <button class="btn btn-draft-save" onclick="saveDraftToBrowser()" title="इस टेम्पलेट का ड्राफ्ट सुरक्षित करें">💾 Save Draft</button>
       <button class="btn btn-draft-load" onclick="loadDraftFromBrowser()" title="इसी टेम्पलेट का सेव किया गया ड्राफ्ट वापस लोड करें">📂 Load Draft</button>
-      <button class="btn btn-backup" onclick="exportAllBackupFile()" title="सभी सेव किए गए टेम्पलेट्स, ड्राफ्ट्स और शॉर्टकट्स की .json फ़ाइल डाउनलोड करें">📥 Backup</button>
-      <button class="btn btn-backup" onclick="document.getElementById('restoreFileInput').click()" title="पहले डाउनलोड की गई .json बैकअप फ़ाइल वापस लोड करें">📤 Restore</button>
+      <button class="btn btn-backup" onclick="exportAllBackupFile()" title="सभी टेम्पलेट्स और ड्राफ्ट्स की .json फ़ाइल डाउनलोड करें">📥 Backup</button>
+      <button class="btn btn-backup" onclick="document.getElementById('restoreFileInput').click()" title=".json बैकअप फ़ाइल वापस लोड करें">📤 Restore</button>
       <button class="btn btn-new-page" onclick="addNewA4PageManual()">➕ नया पेज</button>
       <button class="btn btn-edit" id="editModeBtn" onclick="toggleDirectEdit()">✏️ एडिट: ON</button>
       <button class="btn btn-print" onclick="window.print()">🖨️ Print / PDF</button>
@@ -808,7 +890,7 @@
     </div>
 
     <div class="ribbon-group">
-      <span class="ribbon-label">Text Box & Shapes:</span>
+      <span class="ribbon-label">Shapes:</span>
       <button type="button" class="r-btn" onmousedown="event.preventDefault(); insertShape('textbox')">📝 Text Box</button>
       <button type="button" class="r-btn" onmousedown="event.preventDefault(); toggleSelectedOutline()">🔲 Outline</button>
       <button type="button" class="r-btn" onmousedown="event.preventDefault(); insertShape('box')">▭ बॉक्स</button>
@@ -865,7 +947,15 @@
     <div class="preview-panel" id="previewContainer"></div>
   </div>
 
+  <!-- Mobile Bottom Tab Bar -->
+  <div class="mobile-tab-bar">
+    <button type="button" class="m-tab-btn active" id="mTabForm" onclick="setMobileView('form')">📝 फॉर्म व शॉर्टकट भरें</button>
+    <button type="button" class="m-tab-btn" id="mTabPreview" onclick="setMobileView('preview')">📄 A4 पेज देखें / प्रिंट करें</button>
+  </div>
+
   <script>
+    const DEFAULT_CLOUD_URL = 'https://script.google.com/macros/s/AKfycbz8RMxkm2ef-XU2wui-6NE3bbb7HAd3q22520WeNrh0791Hu-JaYDXToQaQ8SGWFJp9WQ/exec';
+
     let currentTemplateKey = 'land_sale';
     let isDirectEdit = true;
     let currentTopMarginMm = 20;
@@ -875,16 +965,14 @@
     let resizeState = null;
     let shapeAction = null;
 
-    // Per-template map: { templateKey: { shortcutKey: shortcutValue } }
     let shortcutsByTemplate = {};
-
-    // Per-template drafts map: { templateKey: stateObject }
     let draftsByTemplate = {};
 
-    const DRAFTS_MAP_KEY = 'csc_legal_suite_drafts_map_v6';
-    const AUTOSAVE_SESSION_KEY = 'csc_legal_suite_autosave_v6';
-    const CUSTOM_TPL_KEY = 'csc_legal_suite_custom_templates_v6';
-    const SHORTCUTS_MAP_KEY = 'csc_legal_suite_shortcuts_map_v6';
+    const DRAFTS_MAP_KEY = 'csc_legal_suite_drafts_map_v9';
+    const AUTOSAVE_SESSION_KEY = 'csc_legal_suite_autosave_v9';
+    const CUSTOM_TPL_KEY = 'csc_legal_suite_custom_templates_v9';
+    const SHORTCUTS_MAP_KEY = 'csc_legal_suite_shortcuts_map_v9';
+    const CLOUD_URL_KEY = 'csc_legal_suite_cloud_webapp_url_v3';
 
     let undoStack = [];
     let redoStack = [];
@@ -901,10 +989,54 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._hideT);
-      el._hideT = setTimeout(() => el.classList.remove('show'), 2500);
+      el._hideT = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
-    // Safe Storage Helper
+    // ==========================================
+    // MOBILE RESPONSIVE VIEW & A4 AUTO-SCALING
+    // ==========================================
+    function setMobileView(view) {
+      const mForm = document.getElementById('mTabForm');
+      const mPrev = document.getElementById('mTabPreview');
+      if (view === 'preview') {
+        document.body.classList.remove('mobile-view-form');
+        document.body.classList.add('mobile-view-preview');
+        mForm.classList.remove('active');
+        mPrev.classList.add('active');
+        scalePagesForMobile();
+      } else {
+        document.body.classList.remove('mobile-view-preview');
+        document.body.classList.add('mobile-view-form');
+        mPrev.classList.remove('active');
+        mForm.classList.add('active');
+      }
+    }
+
+    function scalePagesForMobile() {
+      const wrappers = document.querySelectorAll('#previewContainer .page-wrapper');
+      const screenW = window.innerWidth;
+      if (screenW > 860) {
+        wrappers.forEach(w => {
+          w.style.transform = '';
+          w.style.height = '';
+          w.style.marginBottom = '';
+        });
+        return;
+      }
+      const a4PxWidth = 794;
+      const a4PxHeight = 1152;
+      const availableW = screenW - 16;
+      const scale = Math.min(1, availableW / a4PxWidth);
+
+      wrappers.forEach(w => {
+        w.style.transform = `scale(${scale})`;
+        w.style.height = `${Math.round(a4PxHeight * scale)}px`;
+        w.style.marginBottom = '10px';
+      });
+    }
+
+    window.addEventListener('resize', scalePagesForMobile);
+
     function safeSetStorage(key, valueStr) {
       try {
         localStorage.setItem(key, valueStr);
@@ -914,7 +1046,8 @@
           templates: localStorage.getItem(CUSTOM_TPL_KEY) || '[]',
           draftsMap: localStorage.getItem(DRAFTS_MAP_KEY) || '{}',
           autosave: localStorage.getItem(AUTOSAVE_SESSION_KEY) || '',
-          shortcutsMap: localStorage.getItem(SHORTCUTS_MAP_KEY) || '{}'
+          shortcutsMap: localStorage.getItem(SHORTCUTS_MAP_KEY) || '{}',
+          cloudUrl: localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_CLOUD_URL
         });
       } catch (e) {}
     }
@@ -931,9 +1064,103 @@
           if (key === DRAFTS_MAP_KEY) return parsed.draftsMap || null;
           if (key === AUTOSAVE_SESSION_KEY) return parsed.autosave || null;
           if (key === SHORTCUTS_MAP_KEY) return parsed.shortcutsMap || null;
+          if (key === CLOUD_URL_KEY) return parsed.cloudUrl || null;
         }
       } catch (e) {}
       return null;
+    }
+
+    // ==========================================
+    // GOOGLE SHEETS CLOUD SYNC MODULE
+    // ==========================================
+    function getCloudUrl() {
+      const saved = (safeGetStorage(CLOUD_URL_KEY) || '').trim();
+      return saved || DEFAULT_CLOUD_URL;
+    }
+
+    function updateCloudButtonUI() {
+      const btn = document.getElementById('cloudUrlBtn');
+      if (!btn) return;
+      if (getCloudUrl()) {
+        btn.classList.add('connected');
+        btn.textContent = '☁️ Cloud: ON';
+      } else {
+        btn.classList.remove('connected');
+        btn.textContent = '☁️ Cloud URL';
+      }
+    }
+
+    function configureCloudUrl() {
+      const current = getCloudUrl();
+      const input = prompt(
+        'आपका Google Apps Script Web App URL यहाँ सेट है (आप चाहें तो नया URL भी बदल सकते हैं):',
+        current
+      );
+      if (input === null) return;
+      const trimmed = input.trim() || DEFAULT_CLOUD_URL;
+      safeSetStorage(CLOUD_URL_KEY, trimmed);
+      updateCloudButtonUI();
+      showToast('☁️ Cloud URL अपडेट हो गया! सिंक हो रहा है...');
+      syncFromGoogleCloud(true);
+    }
+
+    async function pushTemplateToGoogleCloud(action, payloadObj) {
+      const url = getCloudUrl();
+      if (!url) return false;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, ...payloadObj })
+        });
+        return true;
+      } catch (err) {
+        console.error('Cloud push error:', err);
+        return false;
+      }
+    }
+
+    async function syncFromGoogleCloud(showNotify = false) {
+      const url = getCloudUrl();
+      if (!url) return;
+
+      if (showNotify) showToast('🔄 Google Cloud से टेम्पलेट्स लोड हो रहे हैं...');
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const cloudTemplates = await res.json();
+        if (!Array.isArray(cloudTemplates)) throw new Error('अमान्य डेटा प्रारूप');
+
+        const localList = JSON.parse(safeGetStorage(CUSTOM_TPL_KEY) || '[]');
+        const mergedMap = new Map();
+        localList.forEach(item => mergedMap.set(item.id, item));
+        cloudTemplates.forEach(item => {
+          if (item && item.id && item.state) {
+            mergedMap.set(item.id, item);
+            if (item.state.templateShortcuts) {
+              shortcutsByTemplate[item.id] = { ...item.state.templateShortcuts };
+            }
+          }
+        });
+
+        const mergedArray = Array.from(mergedMap.values());
+        safeSetStorage(CUSTOM_TPL_KEY, JSON.stringify(mergedArray));
+        persistShortcutsMap();
+        loadCustomTemplatesIntoDropdown();
+
+        if (currentTemplateKey.startsWith('custom_') && mergedMap.has(currentTemplateKey)) {
+          document.getElementById('templateSelector').value = currentTemplateKey;
+        }
+
+        if (showNotify) {
+          showToast(`☁️ Google Cloud से ${cloudTemplates.length} टेम्पलेट्स लोड हो गए!`);
+        }
+      } catch (err) {
+        if (showNotify) {
+          alert('Google Cloud से सिंक नहीं हो सका। कृपया इंटरनेट या Apps Script परमिशन (Anyone) जांचें।\n\nत्रुटि: ' + err.message);
+        }
+      }
     }
 
     // ==========================================
@@ -1134,6 +1361,31 @@
     }
 
     // ==========================================
+    // LIVE DATE UPDATE (SAFE FOR SAVED CUSTOM TEMPLATES)
+    // ==========================================
+    function getFormattedDateHtml() {
+      const d = val('docDate');
+      return d ? `<strong>${d}</strong>` : `<span class="blank-line" style="min-width:130px;"></span>`;
+    }
+
+    function updateDateTokensInPages() {
+      const dateHtml = getFormattedDateHtml();
+      const tokens = document.querySelectorAll('#previewContainer .doc-date-token');
+      if (tokens.length > 0) {
+        tokens.forEach(tok => {
+          tok.innerHTML = dateHtml;
+        });
+        scheduleReflow(120);
+        scheduleUndoSnapshot();
+      } else if (!currentTemplateKey.startsWith('custom_')) {
+        // Fallback for older built-in rendering if needed
+        renderActiveTemplate();
+      } else {
+        scheduleUndoSnapshot();
+      }
+    }
+
+    // ==========================================
     // COMMON HEADER & PARTY BLOCKS
     // ==========================================
     function renderCommonHeaderCard() {
@@ -1143,7 +1395,7 @@
           <div class="form-grid">
             <div class="field full-width">
               <label>दिनांक (खाली छोड़ने पर डॉट लाइन रहेगी)</label>
-              <input type="text" id="docDate" placeholder="जैसे: 29/11/2026" oninput="renderActiveTemplate()">
+              <input type="text" id="docDate" placeholder="जैसे: 01/12/2026" oninput="updateDateTokensInPages()">
             </div>
             <div class="field">
               <label>Receipt Number (हर पेज पर)</label>
@@ -1365,7 +1617,7 @@
           <div class="section-card">
             <h2 class="section-title">2. कस्टम दस्तावेज़ शीर्षक</h2>
             <div class="form-grid">
-              <div class="field full-width"><label>दस्तावेज़ का मुख्य शीर्षक (Heading)</label><input type="text" id="blkTitle" value="इकरारनामा / शपथ-पत्र" oninput="renderActiveTemplate()"></div>
+              <div class="field full-width"><label>दस्तावेज़ का मुख्य शीर्षक (Heading)</label><input type="text" id="blkTitle" value="इकरारनामा / शपथ-पत्र" oninput="updateBlankTitleOnly()"></div>
             </div>
             <p style="font-size:12px; color:#475569; margin:8px 0 0 0;">
               दाईं तरफ पेज पर अपना मैटर लिखें। किसी भी शब्द को बार-बार बदलने के लिए ऊपर <strong>⚡ इस टेम्पलेट के शॉर्टकट फील्ड्स</strong> का उपयोग करें।
@@ -1376,9 +1628,23 @@
       }
     }
 
+    function updateBlankTitleOnly() {
+      const titleEl = document.querySelector('#previewContainer .doc-title');
+      if (titleEl) {
+        titleEl.textContent = val('blkTitle') || 'इकरारनामा';
+        scheduleUndoSnapshot();
+      }
+    }
+
     function renderActiveTemplate() {
-      const d = val('docDate');
-      const dateHtml = d ? `<strong>${d}</strong>` : `<span class="blank-line" style="min-width:130px;"></span>`;
+      // Safety Guard: NEVER overwrite a user's saved custom template body when typing in sidebar inputs!
+      if (currentTemplateKey.startsWith('custom_')) {
+        updateDateTokensInPages();
+        updateTopMetaOnAllPages();
+        return;
+      }
+
+      const dateTokenHtml = `<span class="doc-date-token">${getFormattedDateHtml()}</span>`;
       let bodyHtml = '';
 
       if (currentTemplateKey === 'land_sale') {
@@ -1405,7 +1671,7 @@
 
         bodyHtml = `
           <div class="doc-title">एकरारनामा</div>
-          <p class="doc-p">यह एकरारनामा पत्र आज दिनांक ${dateHtml} को निम्न पक्षों के बीच इस प्रकार सम्पन्न हुआ।</p>
+          <p class="doc-p">यह एकरारनामा पत्र आज दिनांक ${dateTokenHtml} को निम्न पक्षों के बीच इस प्रकार सम्पन्न हुआ।</p>
           <p class="doc-p"><strong>लेख्यकारी (विक्रेता):-</strong> ${formatPartyLine('s')}</p>
           <p class="doc-p"><strong>लेख्यधारी (क्रेता):-</strong> ${formatPartyLine('b')}</p>
           <p class="doc-p"><strong>लेख्यप्रकार-</strong> एकरारनामा बावत जमीन बिक्री हेतु।</p>
@@ -1423,14 +1689,14 @@
           <p class="doc-p">क्रेता उपरोक्त जमीन का नापी जोखी करे, नीव खोदे, चाहरदिवारी करे मकान बनाऐं, कुआ खोदें, उपरोक्त जमीन को बिक्री वास्ते प्लाटिंग करें रास्ता बनाये एकरारनामा करे और अग्रिम राशि प्राप्त करे इस पर किसी तरह का विक्रेता को आपत्ति नहीं है न होगी।</p>
           <p class="doc-p">विदित हो कि विक्रेता उपरोक्त भूमि को किसी के नाम एकरारनामा ना किए है और न ही बिक्री किए है।</p>
           <p class="doc-p">उपरोक्त भूमि का एकरारनामा जो बना है क्रेता बिक्रेता एकरारनामा से हट कर कोई काम करेंगे तो इसका जवाब देहि दोनों का होगा। और इसके लिए भुक्तभोगी पक्ष जिम्मेदार होगे और उसके उपर कानूनी कार्यवाही की जा सकती है।</p>
-          <p class="doc-p">उपरोक्त बातों को आज की तिथि ${dateHtml} में यह एकरारनामा दोनों पक्षों ने पढ़कर एवं पढ़वाकर तन मन एवं स्वस्थ अवस्था में सुन व समझ बुझकर बिना किसी दवाव व बहकावे मे आकर निम्न गवाहों के समक्ष अपना अपना हस्ताक्षर कर दिया ताकि समय पर काम आये वो प्रमाण रहे।</p>
+          <p class="doc-p">उपरोक्त बातों को आज की तिथि ${dateTokenHtml} में यह एकरारनामा दोनों पक्षों ने पढ़कर एवं पढ़वाकर तन मन एवं स्वस्थ अवस्था में सुन व समझ बुझकर बिना किसी दवाव व बहकावे मे आकर निम्न गवाहों के समक्ष अपना अपना हस्ताक्षर कर दिया ताकि समय पर काम आये वो प्रमाण रहे।</p>
           ${renderStandardSignatures('बिक्रेता का हस्ताक्षर', 'क्रेता का हस्ताक्षर')}
         `;
 
       } else if (currentTemplateKey === 'rent') {
         bodyHtml = `
           <div class="doc-title">किरायानामा (एकरारनामा)</div>
-          <p class="doc-p">यह किरायानामा (इकरारनामा) पत्र आज दिनांक ${dateHtml} को निम्न दोनों पक्षों के बीच राजी-खुशी व होश-हवास में निष्पादित किया गया।</p>
+          <p class="doc-p">यह किरायानामा (इकरारनामा) पत्र आज दिनांक ${dateTokenHtml} को निम्न दोनों पक्षों के बीच राजी-खुशी व होश-हवास में निष्पादित किया गया।</p>
           <p class="doc-p"><strong>प्रथम पक्ष (मकान मालिक):-</strong> ${formatPartyLine('s')}</p>
           <p class="doc-p"><strong>द्वितीय पक्ष (किरायेदार):-</strong> ${formatPartyLine('b')}</p>
           <p class="doc-p"><strong>परिसर का विवरण:-</strong> प्रथम पक्ष के स्वामित्व एवं कब्जे वाला परिसर स्थित <strong>${val('rPropAddr')}</strong>, जिसे द्वितीय पक्ष ने <strong>${val('rPurpose')}</strong> उपयोग हेतु किराये पर लिया है।</p>
@@ -1445,7 +1711,7 @@
       } else if (currentTemplateKey === 'vehicle') {
         bodyHtml = `
           <div class="doc-title">वाहन बिक्री एकरारनामा</div>
-          <p class="doc-p">यह वाहन बिक्री इकरारनामा पत्र आज दिनांक ${dateHtml} को निम्न पक्षों के बीच सम्पन्न हुआ।</p>
+          <p class="doc-p">यह वाहन बिक्री इकरारनामा पत्र आज दिनांक ${dateTokenHtml} को निम्न पक्षों के बीच सम्पन्न हुआ।</p>
           <p class="doc-p"><strong>प्रथम पक्ष (वाहन विक्रेता):-</strong> ${formatPartyLine('s')}</p>
           <p class="doc-p"><strong>द्वितीय पक्ष (वाहन क्रेता):-</strong> ${formatPartyLine('b')}</p>
           <table class="land-table">
@@ -1453,7 +1719,7 @@
             <tbody><tr><td>${val('vModel')}</td><td><strong>${val('vRegNo')}</strong></td><td>${val('vChassis')}</td><td>${val('vEngine')}</td></tr></tbody>
           </table>
           <p class="doc-p"><strong>1. बिक्री मूल्य व भुगतान:-</strong> प्रथम पक्ष ने उपरोक्त वर्णित अपने निजी वाहन को कुल <strong>मो० ${val('vPrice')} रूपये मात्र</strong> में द्वितीय पक्ष के हाथों बिक्री कर दिया है एवं <strong>मो० ${val('vPaid')} रूपये</strong> गवाहों के समक्ष प्राप्त कर वाहन व मूल कागजात (RC, Insurance) द्वितीय पक्ष को सुपुर्द कर दिया है।</p>
-          <p class="doc-p"><strong>2. जिम्मेदारी व स्वामित्व:-</strong> आज दिनांक ${dateHtml} के पूर्व उक्त वाहन से संबंधित किसी भी प्रकार के चालान, दुर्घटना, बैंक लोन या पुलिस केस की संपूर्ण जिम्मेदारी प्रथम पक्ष (विक्रेता) की होगी। आज की तिथि व समय के पश्चात् वाहन के संचालन, दुर्घटना एवं ट्रैफिक नियमों की समस्त जिम्मेदारी द्वितीय पक्ष (क्रेता) की होगी।</p>
+          <p class="doc-p"><strong>2. जिम्मेदारी व स्वामित्व:-</strong> आज दिनांक ${dateTokenHtml} के पूर्व उक्त वाहन से संबंधित किसी भी प्रकार के चालान, दुर्घटना, बैंक लोन या पुलिस केस की संपूर्ण जिम्मेदारी प्रथम पक्ष (विक्रेता) की होगी। आज की तिथि व समय के पश्चात् वाहन के संचालन, दुर्घटना एवं ट्रैफिक नियमों की समस्त जिम्मेदारी द्वितीय पक्ष (क्रेता) की होगी।</p>
           <p class="doc-p"><strong>3. नामान्तरण (RC Transfer):-</strong> द्वितीय पक्ष निर्धारित समय-सीमा के भीतर जिला परिवहन कार्यालय (DTO/RTO) से वाहन का स्वामित्व अपने नाम ट्रांसफर करा लेंगे, जिसमें प्रथम पक्ष आवश्यक हस्ताक्षर कर सहयोग करेंगे।</p>
           <p class="doc-p">उपरोक्त बातों को दोनों पक्षों ने सुन व समझकर गवाहों के समक्ष अपना-अपना हस्ताक्षर कर दिया।</p>
           ${renderStandardSignatures('विक्रेता का हस्ताक्षर', 'क्रेता का हस्ताक्षर')}
@@ -1464,11 +1730,11 @@
           <div class="doc-title">शपथ-पत्र (AFFIDAVIT)</div>
           <p class="doc-p" style="text-align:center;"><strong>समक्ष श्रीमान् ${val('aCourt')}</strong></p>
           <p class="doc-p"><strong>विषय:- ${val('aSubject')}</strong></p>
-          <p class="doc-p">मैं, ${formatPartyLine('s')}, उम्र लगभग <strong>${val('aAge')}</strong>, आज दिनांक ${dateHtml} को ईश्वर को साक्षी मानकर सत्यनिष्ठापूर्वक निम्नलिखित बयान एवं शपथ लेता/लेती हूँ:—</p>
+          <p class="doc-p">मैं, ${formatPartyLine('s')}, उम्र लगभग <strong>${val('aAge')}</strong>, आज दिनांक ${dateTokenHtml} को ईश्वर को साक्षी मानकर सत्यनिष्ठापूर्वक निम्नलिखित बयान एवं शपथ लेता/लेती हूँ:—</p>
           <p class="doc-p"><strong>1.</strong> यह कि मैं उपरोक्त पते का स्थायी निवासी हूँ एवं भारत का नागरिक हूँ।</p>
           <p class="doc-p"><strong>2.</strong> ${val('aPoint2')}</p>
           <p class="doc-p"><strong>3.</strong> यह कि उपरोक्त सभी तथ्य मेरी निजी जानकारी एवं विश्वास के अनुसार पूर्णतः सत्य एवं सही हैं, इसमें कोई बात छिपाई नहीं गई है। यदि कोई तथ्य असत्य पाया जाता है तो मैं स्वयं कानूनन जिम्मेदार रहूँगा/रहूँगी।</p>
-          <p class="doc-p">अतः आज दिनांक ${dateHtml} को स्थान राँची में मैंने इस शपथ-पत्र को पढ़कर व समझकर अपना हस्ताक्षर/अंगूठा निशान बना दिया।</p>
+          <p class="doc-p">अतः आज दिनांक ${dateTokenHtml} को स्थान राँची में मैंने इस शपथ-पत्र को पढ़कर व समझकर अपना हस्ताक्षर/अंगूठा निशान बना दिया।</p>
           <div class="sig-section">
             <div class="witness-box"><p><strong>पहचानकर्ता का हस्ताक्षर</strong></p><p>नाम: ______________________</p></div>
             <div class="party-sig-box"><div><strong>शपथकर्ता का हस्ताक्षर / निशान</strong></div></div>
@@ -1478,7 +1744,7 @@
       } else if (currentTemplateKey === 'partition') {
         bodyHtml = `
           <div class="doc-title">पारिवारिक बंटवारानामा (इकरारनामा)</div>
-          <p class="doc-p">यह पारिवारिक बंटवारानामा पत्र आज दिनांक ${dateHtml} को निम्न हिस्सेदारों के बीच आपसी सहमति एवं पंचों/गवाहों के समक्ष सम्पन्न हुआ।</p>
+          <p class="doc-p">यह पारिवारिक बंटवारानामा पत्र आज दिनांक ${dateTokenHtml} को निम्न हिस्सेदारों के बीच आपसी सहमति एवं पंचों/गवाहों के समक्ष सम्पन्न हुआ।</p>
           <p class="doc-p"><strong>प्रथम पक्ष (प्रथम हिस्सेदार):-</strong> ${formatPartyLine('s')}</p>
           <p class="doc-p"><strong>द्वितीय पक्ष (द्वितीय हिस्सेदार):-</strong> ${formatPartyLine('b')}</p>
           <p class="doc-p"><strong>सम्पति का विवरण:-</strong> मौजा- <strong>${val('pMauza')}</strong>, <strong>${val('pKhataPlot')}</strong> के अंतर्गत स्थित पैतृक/संयुक्त भूमि का बंटवारा दोनों पक्षों के बीच स्थायी रूप से निम्न प्रकार तय हुआ:—</p>
@@ -1491,7 +1757,7 @@
       } else if (currentTemplateKey === 'loan') {
         bodyHtml = `
           <div class="doc-title">धन लेन-देन / कर्ज करारनामा</div>
-          <p class="doc-p">यह धन लेन-देन इकरारनामा पत्र आज दिनांक ${dateHtml} को निम्न दोनों पक्षों के बीच गवाहों के समक्ष लिखा गया।</p>
+          <p class="doc-p">यह धन लेन-देन इकरारनामा पत्र आज दिनांक ${dateTokenHtml} को निम्न दोनों पक्षों के बीच गवाहों के समक्ष लिखा गया।</p>
           <p class="doc-p"><strong>प्रथम पक्ष (धन देने वाले):-</strong> ${formatPartyLine('s')}</p>
           <p class="doc-p"><strong>द्वितीय पक्ष (धन प्राप्त करने वाले):-</strong> ${formatPartyLine('b')}</p>
           <p class="doc-p"><strong>विवरण एवं शर्तें:-</strong> द्वितीय पक्ष को अपनी निजी एवं पारिवारिक आवश्यकता हेतु रूपयों की सख्त जरूरत पड़ने पर प्रथम पक्ष से <strong>मो० ${val('lnAmtNum')}/- (${val('lnAmtWords')}) रूपये मात्र</strong> गवाहों के समक्ष <strong>${val('lnMode')}</strong> के माध्यम से बतौर अमानत/उधार प्राप्त किया है।</p>
@@ -1502,7 +1768,7 @@
       } else if (currentTemplateKey === 'blank') {
         bodyHtml = `
           <div class="doc-title">${val('blkTitle') || 'इकरारनामा'}</div>
-          <p class="doc-p">यह दस्तावेज़ आज दिनांक ${dateHtml} को निम्न पक्षों के बीच निष्पादित किया गया:—</p>
+          <p class="doc-p">यह दस्तावेज़ आज दिनांक ${dateTokenHtml} को निम्न पक्षों के बीच निष्पादित किया गया:—</p>
           <p class="doc-p">यहाँ क्लिक करके अपना मैटर लिखना शुरू करें...</p>
         `;
       }
@@ -1537,7 +1803,7 @@
     }
 
     // ==========================================
-    // CUSTOM USER TEMPLATES (PERMANENT SAVE + BACKUP/RESTORE)
+    // CUSTOM USER TEMPLATES (LOCAL + GOOGLE CLOUD SYNC)
     // ==========================================
     function loadCustomTemplatesIntoDropdown() {
       const sel = document.getElementById('templateSelector');
@@ -1556,7 +1822,7 @@
       } catch (e) {}
     }
 
-    function saveAsCustomTemplate() {
+    async function saveAsCustomTemplate() {
       const name = prompt('इस नए टेम्पलेट का नाम लिखें (जैसे: दुकान एग्रीमेंट / ग्राम सभा सहमति):');
       if (!name || !name.trim()) return;
       try {
@@ -1569,11 +1835,13 @@
         snapState.templateKey = id;
         snapState.templateShortcuts = { ...shortcutsByTemplate[id] };
 
-        list.push({
+        const newItem = {
           id,
           name: name.trim(),
           state: snapState
-        });
+        };
+
+        list.push(newItem);
         safeSetStorage(CUSTOM_TPL_KEY, JSON.stringify(list));
         loadCustomTemplatesIntoDropdown();
         document.getElementById('templateSelector').value = id;
@@ -1582,13 +1850,19 @@
         const delBtn = document.getElementById('deleteTplBtn');
         if (delBtn) delBtn.style.display = 'inline-block';
         saveAutoSessionState();
-        showToast(`⭐ "${name.trim()}" टेम्पलेट स्थायी रूप से सेव हो गया!`);
+
+        const synced = await pushTemplateToGoogleCloud('save', newItem);
+        if (synced) {
+          showToast(`☁️⭐ "${name.trim()}" टेम्पलेट Google Cloud व डिवाइस में सेव हो गया!`);
+        } else {
+          showToast(`⭐ "${name.trim()}" टेम्पलेट सेव हो गया!`);
+        }
       } catch (e) {
         alert('टेम्पलेट सेव नहीं हो सका: ' + e.message);
       }
     }
 
-    function deleteSelectedCustomTemplate() {
+    async function deleteSelectedCustomTemplate() {
       const sel = document.getElementById('templateSelector');
       const id = sel.value;
       if (!id.startsWith('custom_')) return;
@@ -1603,6 +1877,8 @@
         loadCustomTemplatesIntoDropdown();
         switchTemplate('land_sale');
         saveAutoSessionState();
+
+        await pushTemplateToGoogleCloud('delete', { id });
         showToast('🗑️ कस्टम टेम्पलेट हटा दिया गया');
       } catch (e) {}
     }
@@ -1631,7 +1907,7 @@
     function exportAllBackupFile() {
       try {
         const backupPayload = {
-          version: 6,
+          version: 9,
           exportedAt: new Date().toISOString(),
           templates: JSON.parse(safeGetStorage(CUSTOM_TPL_KEY) || '[]'),
           shortcutsByTemplate,
@@ -1798,6 +2074,7 @@
         container.innerHTML = stateObj.previewHtml;
         rebindAllPageListeners();
         renumberBadges();
+        scalePagesForMobile();
       } finally {
         isRestoringSnapshot = false;
       }
@@ -1827,7 +2104,6 @@
       showToast('↪ Redo किया गया');
     }
 
-    // Save Draft specifically for the CURRENT active template
     function saveDraftToBrowser() {
       try {
         const currentState = captureCurrentState();
@@ -1844,7 +2120,6 @@
       }
     }
 
-    // Load Draft specifically for the CURRENT active template
     function loadDraftFromBrowser() {
       try {
         const savedMapRaw = safeGetStorage(DRAFTS_MAP_KEY);
@@ -1928,7 +2203,7 @@
     }
 
     // ==========================================
-    // MOVABLE TEXT BOX, SHAPES & ALL-ANGLE ARROWS
+    // MOVABLE TEXT BOX, SHAPES & ALL-ANGLE ARROWS (TOUCH + MOUSE SUPPORT)
     // ==========================================
     function insertArrowAngle(angleVal) {
       if (!angleVal) return;
@@ -2053,14 +2328,14 @@
     function initShapeInteractions() {
       const container = document.getElementById('previewContainer');
 
-      container.addEventListener('mousedown', (e) => {
-        const outlineBtn = e.target.closest('.shape-outline-btn');
+      function startShapePointer(clientX, clientY, target, e) {
+        const outlineBtn = target.closest('.shape-outline-btn');
         if (outlineBtn) { e.preventDefault(); e.stopPropagation(); toggleShapeOutline(outlineBtn.closest('.doc-shape')); return; }
 
-        const delBtn = e.target.closest('.shape-del-btn');
+        const delBtn = target.closest('.shape-del-btn');
         if (delBtn) { e.preventDefault(); e.stopPropagation(); delBtn.closest('.doc-shape').remove(); pushUndoSnapshot(); return; }
 
-        const rotateGrip = e.target.closest('.shape-rotate-grip');
+        const rotateGrip = target.closest('.shape-rotate-grip');
         if (rotateGrip) {
           e.preventDefault(); e.stopPropagation();
           const shape = rotateGrip.closest('.doc-shape');
@@ -2070,48 +2345,48 @@
           return;
         }
 
-        const resizeHandle = e.target.closest('.shape-resize-handle');
+        const resizeHandle = target.closest('.shape-resize-handle');
         if (resizeHandle) {
           e.preventDefault(); e.stopPropagation();
           const shape = resizeHandle.closest('.doc-shape');
           selectShape(shape);
-          shapeAction = { mode: 'resize', shape, startX: e.clientX, startY: e.clientY, startW: shape.offsetWidth, startH: shape.offsetHeight, angleRad: (parseFloat(shape.dataset.angle || '0') * Math.PI) / 180 };
+          shapeAction = { mode: 'resize', shape, startX: clientX, startY: clientY, startW: shape.offsetWidth, startH: shape.offsetHeight, angleRad: (parseFloat(shape.dataset.angle || '0') * Math.PI) / 180 };
           return;
         }
 
-        const shape = e.target.closest('.doc-shape');
+        const shape = target.closest('.doc-shape');
         if (shape) {
           selectShape(shape);
           const parentP = shape.closest('.a4-page');
           if (parentP) lastFocusedPage = parentP;
-          if (!e.target.closest('.shape-text-inner') || e.target.closest('.shape-drag-grip')) {
+          if (!target.closest('.shape-text-inner') || target.closest('.shape-drag-grip')) {
             e.preventDefault();
-            shapeAction = { mode: 'move', shape, startX: e.clientX, startY: e.clientY, origLeft: shape.offsetLeft, origTop: shape.offsetTop };
+            shapeAction = { mode: 'move', shape, startX: clientX, startY: clientY, origLeft: shape.offsetLeft, origTop: shape.offsetTop };
           }
           return;
         }
 
         document.querySelectorAll('.doc-shape').forEach(s => s.classList.remove('selected'));
-      });
+      }
 
-      document.addEventListener('mousemove', (e) => {
+      function moveShapePointer(clientX, clientY, shiftKey = false) {
         if (!shapeAction) return;
         const { mode, shape } = shapeAction;
         if (mode === 'move') {
           const parentPage = shape.closest('.a4-page');
           const maxX = parentPage ? parentPage.clientWidth - 20 : 700;
           const maxY = parentPage ? parentPage.clientHeight - 20 : 1000;
-          shape.style.left = Math.max(-20, Math.min(maxX, shapeAction.origLeft + (e.clientX - shapeAction.startX))) + 'px';
-          shape.style.top = Math.max(-20, Math.min(maxY, shapeAction.origTop + (e.clientY - shapeAction.startY))) + 'px';
+          shape.style.left = Math.max(-20, Math.min(maxX, shapeAction.origLeft + (clientX - shapeAction.startX))) + 'px';
+          shape.style.top = Math.max(-20, Math.min(maxY, shapeAction.origTop + (clientY - shapeAction.startY))) + 'px';
         } else if (mode === 'rotate') {
-          let deg = Math.round((Math.atan2(e.clientY - shapeAction.centerY, e.clientX - shapeAction.centerX) * 180) / Math.PI + 90);
-          if (e.shiftKey) deg = Math.round(deg / 15) * 15;
+          let deg = Math.round((Math.atan2(clientY - shapeAction.centerY, clientX - shapeAction.centerX) * 180) / Math.PI + 90);
+          if (shiftKey) deg = Math.round(deg / 15) * 15;
           shape.dataset.angle = deg;
           shape.style.transform = `rotate(${deg}deg)`;
           const angleLabel = shape.querySelector('.angle-label');
           if (angleLabel) angleLabel.textContent = `${((deg % 360) + 360) % 360}°`;
         } else if (mode === 'resize') {
-          const dx = e.clientX - shapeAction.startX, dy = e.clientY - shapeAction.startY;
+          const dx = clientX - shapeAction.startX, dy = clientY - shapeAction.startY;
           if (shape.classList.contains('shape-line') || shape.classList.contains('shape-arrow') || shape.classList.contains('shape-double-arrow')) {
             shape.style.width = Math.max(24, shapeAction.startW + (dx * Math.cos(shapeAction.angleRad) + dy * Math.sin(shapeAction.angleRad))) + 'px';
           } else {
@@ -2119,9 +2394,27 @@
             shape.style.height = Math.max(24, shapeAction.startH + dy) + 'px';
           }
         }
+      }
+
+      container.addEventListener('mousedown', (e) => startShapePointer(e.clientX, e.clientY, e.target, e));
+      document.addEventListener('mousemove', (e) => moveShapePointer(e.clientX, e.clientY, e.shiftKey));
+      document.addEventListener('mouseup', () => {
+        if (shapeAction) { shapeAction = null; pushUndoSnapshot(); }
       });
 
-      document.addEventListener('mouseup', () => {
+      container.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          const t = e.touches[0];
+          startShapePointer(t.clientX, t.clientY, e.target, e);
+        }
+      }, { passive: false });
+      document.addEventListener('touchmove', (e) => {
+        if (shapeAction && e.touches.length === 1) {
+          const t = e.touches[0];
+          moveShapePointer(t.clientX, t.clientY, false);
+        }
+      }, { passive: false });
+      document.addEventListener('touchend', () => {
         if (shapeAction) { shapeAction = null; pushUndoSnapshot(); }
       });
     }
@@ -2299,6 +2592,7 @@
         else { page.removeAttribute('id'); page.style.paddingTop = '20mm'; }
       });
       syncPageFooterNumbers();
+      scalePagesForMobile();
     }
 
     function scheduleReflow(delay = 180) {
@@ -2483,6 +2777,7 @@
       page.innerHTML = `<div class="doc-subhead">अतिरिक्त विवरण / चौहद्दी / शर्तें</div><p class="doc-p">यहाँ क्लिक करके अतिरिक्त विवरण या चौहद्दी टाइप करें...</p>`;
       container.appendChild(wrapper); lastFocusedPage = page;
       reflowAllPages(); pushUndoSnapshot(); ensureEditMode();
+      if (window.innerWidth <= 860) setMobileView('preview');
       wrapper.scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -2503,9 +2798,10 @@
     }
     function toggleSinglePage(isSingle) { document.body.classList.toggle('single-page-mode', isSingle); reflowAllPages(); }
 
-    // Boot Application & Restore Previous Session + Per-Template Shortcuts & Drafts
+    // Boot Application
     initManualTableResize();
     initShapeInteractions();
+    updateCloudButtonUI();
     loadCustomTemplatesIntoDropdown();
 
     try {
@@ -2533,6 +2829,11 @@
     undoStack = [];
     pushUndoSnapshot();
     toggleDirectEdit(true);
+    scalePagesForMobile();
+
+    // Automatically pull all templates from your Google Sheet Web App on startup
+    syncFromGoogleCloud(false);
   </script>
 </body>
 </html>
+
